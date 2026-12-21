@@ -702,8 +702,16 @@ image: "/assets/images/Gallery Background photo/space (3).jpg"
     .main-artwork-grid { grid-template-columns: repeat(2, 1fr); }
   }
   /* ── Virtual Gallery (3D) ── */
-  .virtual-gallery { width: 100%; height: 100vh; height: 100dvh; overflow: hidden; margin: 0; padding: 0; }
-  .virtual-gallery iframe { display: block; width: 100%; height: 100%; border: none; }
+  .virtual-gallery { position: relative; display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; margin: 0; padding: 0; }
+  .virtual-gallery iframe { display: block; flex: 1; min-height: 0; width: 100%; border: none; pointer-events: none; }
+  .virtual-gallery.is-active iframe { pointer-events: auto; }
+  /* Click-to-activate: until clicked, wheel/touch scroll the page instead of the 3D view */
+  .vg-activate { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 150px; background: transparent; border: 0; cursor: pointer; font: inherit; }
+  .vg-activate span { background: #181819; color: #fff; padding: 12px 22px; border-radius: 40px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .vg-activate:focus-visible span { outline: 2px solid #ed4125; outline-offset: 3px; }
+  .vg-exit { display: none; flex: none; height: 44px; background: #181819; color: #fff; border: 0; cursor: pointer; font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .virtual-gallery.is-active .vg-activate { display: none; }
+  .virtual-gallery.is-active .vg-exit { display: block; }
 </style>
 
 <div class="main-page">
@@ -743,7 +751,20 @@ image: "/assets/images/Gallery Background photo/space (3).jpg"
       allow="fullscreen"
       allowfullscreen>
     </iframe>
+    <button type="button" class="vg-activate" aria-label="Activate the virtual gallery"><span>Click to explore</span></button>
+    <button type="button" class="vg-exit">Exit gallery · Continue scrolling ↓</button>
   </section>
+  <script>
+  (function () {
+    var vg = document.querySelector('.virtual-gallery');
+    var on = function (v) { vg.classList.toggle('is-active', v); };
+    vg.querySelector('.vg-activate').onclick = function () { on(true); vg.scrollIntoView({ behavior: 'smooth' }); };
+    vg.querySelector('.vg-exit').onclick = function () { on(false); };
+    vg.onmouseleave = function () { on(false); };
+    // Scrolled mostly out of view → hand scrolling back to the page
+    new IntersectionObserver(function (e) { if (e[0].intersectionRatio < 0.5) on(false); }, { threshold: 0.5 }).observe(vg);
+  })();
+  </script>
 
   <!-- 3. ARTISTS GRID -->
   <section class="home-section" id="home-artists">
