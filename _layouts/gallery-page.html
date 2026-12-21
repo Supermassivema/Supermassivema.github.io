@@ -1666,8 +1666,11 @@
                 ko: "갤러리 위치:\n📍 44 Byron Street, Inverell NSW 2360, 호주\n\nByron Street에 무료 주차가 가능합니다. 갤러리는 인버렐 시내 중심부에 위치하며 상점과 레스토랑에서 도보 거리입니다."
             },
             exhibition: {
-                en: "Our current exhibition:\n\n<b>ART SPACE BYRON Inaugural Exhibition</b>\n2 March – 5 June 2026\n\nFeaturing works by Geum Sahong (painting), Debbie Doye (ceramics), and Stephen Jones (drawing & painting).\n\nOpening Reception: Saturday, 28 March 2026.",
-                ko: "현재 전시 안내:\n\n<b>ART SPACE BYRON 개관전</b>\n2026년 3월 2일 – 6월 5일\n\n참여 작가: 금사홍 (회화), 데비 도이 (도자), 스테판 존스 (드로잉 & 회화)\n\n오프닝 리셉션: 2026년 3월 28일 토요일"
+                {%- assign _chat_exh = site.exhibitions | where: "status", "current" | first -%}
+                {%- unless _chat_exh %}{% assign _chat_exh = site.exhibitions | where: "status", "upcoming" | sort: "start_date" | first %}{% endunless -%}
+                {%- if _chat_exh.status == "upcoming" %}{% assign _chat_en = "Our next exhibition:" %}{% assign _chat_ko = "다음 전시 안내:" %}{% else %}{% assign _chat_en = "Our current exhibition:" %}{% assign _chat_ko = "현재 전시 안내:" %}{% endif %}
+                en: "{{ _chat_en }}\n\n<b>{{ _chat_exh.title }}</b>\n{{ _chat_exh.start_date | date: "%-d %B %Y" }} – {{ _chat_exh.end_date | date: "%-d %B %Y" }}",
+                ko: "{{ _chat_ko }}\n\n<b>{{ _chat_exh.title_kr | default: _chat_exh.title }}</b>\n{{ _chat_exh.start_date | date: "%Y년 %-m월 %-d일" }} – {{ _chat_exh.end_date | date: "%Y년 %-m월 %-d일" }}"
             },
             admission: {
                 en: "Admission to the gallery is <b>free</b>. All exhibitions are open to the public at no charge.\n\nWe believe art should be accessible to everyone in the community.",

@@ -91,7 +91,7 @@ function showArt(n,k){
   img.src=artSurface(img,key).canvas.toDataURL()
  }:null
  img.src='art/'+key+'.webp'
- $('medium').textContent=data.medium
+ $('medium').textContent=[data.medium,(window.siteStatus||{})[data.url.split('/').slice(-2)[0]]==='sold'&&'Sold'].filter(Boolean).join(' · ')
  $('dimensions').textContent=sizeText(data)
  $('origin').href=data.url
  $('origin').textContent='Catalogue ↗'

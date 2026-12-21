@@ -711,12 +711,17 @@ image: "/assets/images/Gallery Background photo/space (3).jpg"
   .vg-activate:focus-visible span { outline: 2px solid #ed4125; outline-offset: 3px; }
   .vg-exit { display: none; flex: none; height: 44px; background: #181819; color: #fff; border: 0; cursor: pointer; font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
   .virtual-gallery.is-active .vg-activate { display: none; }
+  /* While exploring: keep the site header and chat button off the gallery controls */
+  body.vg-active .site-header { transform: translateY(-100%) !important; }
+  body.vg-active .chat-assistant { display: none; }
   .virtual-gallery.is-active .vg-exit { display: block; }
 </style>
 
 <div class="main-page">
 
   {% assign current_exhibition = site.exhibitions | where: "status", "current" | first %}
+  {% comment %} Between shows: fall back to the next upcoming exhibition {% endcomment %}
+  {% unless current_exhibition %}{% assign current_exhibition = site.exhibitions | where: "status", "upcoming" | sort: "start_date" | first %}{% endunless %}
 
   <!-- 1. FULL-SCREEN HERO -->
   <section class="home-hero">
@@ -735,7 +740,7 @@ image: "/assets/images/Gallery Background photo/space (3).jpg"
       {%- assign _artist_obj = site.artists | where: "name", _first_artist | first -%}
       <h1 class="home-hero-artists">{{ current_exhibition.artists | join: ", " | default: current_exhibition.artist }}</h1>
       {% if _artist_obj.nationality and _artist_obj.nationality != "" %}<p class="home-hero-country">{{ _artist_obj.nationality }}</p>{% endif %}
-      <p class="home-hero-dates">{{ current_exhibition.start_date | date: "%-d %B" }} – {{ current_exhibition.end_date | date: "%-d %B %Y" }}</p>
+      <p class="home-hero-dates">{% if current_exhibition.status == "upcoming" %}Upcoming · {% endif %}{{ current_exhibition.start_date | date: "%-d %B" }} – {{ current_exhibition.end_date | date: "%-d %B %Y" }}</p>
       <a href="{{ current_exhibition.url | relative_url }}" class="home-hero-more">Find out more →</a>
     </div>
 
@@ -757,7 +762,7 @@ image: "/assets/images/Gallery Background photo/space (3).jpg"
   <script>
   (function () {
     var vg = document.querySelector('.virtual-gallery');
-    var on = function (v) { vg.classList.toggle('is-active', v); };
+    var on = function (v) { vg.classList.toggle('is-active', v); document.body.classList.toggle('vg-active', v); };
     vg.querySelector('.vg-activate').onclick = function () { on(true); vg.scrollIntoView({ behavior: 'smooth' }); };
     vg.querySelector('.vg-exit').onclick = function () { on(false); };
     vg.onmouseleave = function () { on(false); };

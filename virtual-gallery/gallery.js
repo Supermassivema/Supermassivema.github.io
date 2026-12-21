@@ -183,7 +183,7 @@ function label(p,title,sub,a,w,h){
  let sign=plane(sin(a)*.092,1.64,cos(a)*.092,w,h,texture(g),p)
  lifeSize.push(sign);sign.rotation.y=a;sign.material.transparent=true
 }
-label(hinge,'Artspace Byron','GALLERY    /    INVERELL',0,2.54,1.1)
+label(hinge,'ART SPACE BYRON','GALLERY    /    INVERELL',0,2.54,1.1)
 label(divider,'01 — 03','EXHIBITION ROOMS  →',R,1.62,.72)
 label(doorSides[0][0],'01',artists[1],R,.88,.43)
 const ped=group(-8,-4.5)
@@ -373,6 +373,7 @@ function rotateOverview(t){
 }
 function scale(n){holdOrbit();zoom=clamp(zoom*n,.6,3);dirty=true}
 $('plus').onclick=()=>scale(1.2);$('minus').onclick=()=>scale(1/1.2);$('reset').onclick=()=>{holdOrbit();az=.16;alt=.935;zoom=1;dirty=true}
+addEventListener('wheel',e=>{if(!e.target.closest('dialog'))e.preventDefault()},{passive:false})
 el.onwheel=e=>{if(!walking)scale(Math.exp(-e.deltaY*.001))}
 let pointers=new Map(),moved=0,manualDuringTap=false
 function gap(){let [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
