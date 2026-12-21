@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Artspace Byron — Five Galleries</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 47% 38%,#fafaf9,#e2e3e3);font:14px Arial,sans-serif;color:#161616;overflow:hidden;user-select:none;--m:clamp(18px,3vw,56px)}canvas{display:block;touch-action:none;cursor:grab}button{font:inherit;cursor:pointer;background:white;border:0;border-radius:40px;color:inherit;display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;gap:9px;transition:.2s}button:hover{background:#eee}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}header,nav,.stack,.modes,#caption,#hint,#joy,#marker{position:fixed;display:flex;align-items:center}header{left:var(--m);top:var(--m);font:bold clamp(23px,2vw,38px)/1 Arial;letter-spacing:-.065em;gap:12px;pointer-events:none}header svg{width:44px;height:44px;stroke-width:2.4;stroke-linejoin:miter}nav{right:var(--m);top:var(--m);gap:10px}nav button,.stack,.modes{box-shadow:0 3px 15px #1717180d}.modes{left:50%;transform:translateX(-50%);bottom:var(--m);background:white;border-radius:40px;padding:5px}.modes button{padding:0 21px;font-weight:500;white-space:nowrap}.active,.active:hover{background:#181819;color:white}.stack{right:var(--m);bottom:var(--m);flex-direction:column;border-radius:30px;background:white;overflow:hidden}.stack button{border-radius:0}#caption{bottom:var(--m);left:var(--m);align-items:flex-start;flex-direction:column;pointer-events:none}small{font:500 12px Arial;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:9px}small:before{content:"";background:#ed4125;width:9px;height:9px;border-radius:50%}h1{margin:9px 0 0;font:normal clamp(30px,3.55vw,74px)/1 'Times New Roman',serif;letter-spacing:-.055em}#hint{bottom:calc(var(--m) + 70px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:#444;pointer-events:none}#marker{transform:translate(-50%,-100%);background:#ed4021;color:white;box-shadow:0 5px 12px #54261840;height:40px;min-width:40px}#marker:after{content:"";position:absolute;bottom:-5px;border:7px solid transparent;border-top:9px solid #ed4021;border-bottom:0}#marker:hover{scale:1.08}#joy{display:none;width:100px;height:100px;left:24px;bottom:110px;border:1px solid #fff;background:#fff6;border-radius:50%;justify-content:center;touch-action:none}#joy div{width:44px;height:44px;border-radius:50%;background:#222b}body.walk :is(.stack,#caption,#marker){display:none}.walk #hint,.walk header{background:#ffffffe6;padding:9px 16px;border-radius:40px}.walk header svg{height:28px;width:28px}.walk header{font-size:22px}dialog{border:none;border-radius:18px;padding:32px;width:min(90%,420px);color:inherit}dialog::backdrop{background:#1116;backdrop-filter:blur(6px)}dialog button{float:right;background:#eee}h2{font:36px Georgia;margin:0 0 24px;letter-spacing:-.04em}p{line-height:1.5;color:#555;font-size:16px}#art img{width:100%;max-height:63vh;object-fit:contain}#art{width:min(92%,850px)}#art h2{font-size:28px;margin:6px 0 20px}
+@media(pointer:coarse),(max-width:760px){body.walk #joy{display:flex}.walk #hint{display:none}}
+@media(max-width:900px){#caption{bottom:136px}#hint{bottom:88px}.stack{bottom:110px}nav{gap:5px}nav button{min-width:36px;height:36px}header svg{width:34px;height:36px}header{gap:7px}h1{font-size:32px}.walk header{padding:6px 9px;font-size:18px}.modes button{padding:0 16px}}
+@media(max-width:530px){#caption{bottom:auto;top:15vh}#hint{bottom:100px}.stack{flex-direction:row;bottom:145px}#marker{min-width:32px;height:32px}nav svg{width:18px}header{font-size:21px}}
+@media(max-height:560px){#caption,#hint{display:none}.stack{bottom:18px}header,nav{top:12px}.modes{bottom:12px}}
+.loading #marker{visibility:hidden}#loading{position:fixed;inset:48% 0 auto;text-align:center;letter-spacing:.05em}body{min-height:100dvh}@media(max-width:360px){header{font-size:17px}header svg{width:25px}nav{gap:2px}}#route{position:fixed;top:calc(var(--m) + 58px);left:var(--m);display:flex;align-items:center;gap:6px}#route button,#here{background:#fffffff2;box-shadow:0 2px 10px #0001;border-radius:24px;padding:0 15px;height:38px}#route button:hover{background:#eee}#route #lobby{background:#202020;color:white}#here{align-items:center;display:none}.walk #here{display:flex}#entries button{width:100%;float:none;justify-content:flex-start;gap:16px;background:white;border-radius:0;border-top:1px solid #ddd;height:72px;font:22px Georgia;padding:6px}#entries button:hover,#entries button.current{background:#f2f1ed}#entries img{height:52px;width:52px}#entries span{font:14px Arial;color:#555}#directory p{margin-bottom:0;font-size:14px}#pad{display:none;touch-action:none;-webkit-touch-callout:none;--sz:54px;position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(94px + env(safe-area-inset-bottom));grid-template:repeat(3,var(--sz))/repeat(3,var(--sz));gap:3px}
+#pad button{width:100%;height:100%;min-width:0;touch-action:none;border:1px solid #fff9;border-radius:16px;background:#181818bd;color:white;box-shadow:0 3px 9px #0002;transition:background .08s}#pad .held{background:#e84122;transform:scale(.95)}#pad button:before{content:"";width:11px;height:11px;border:solid white;border-width:3px 3px 0 0;transform:rotate(var(--angle))}#pad:after{content:"";grid-area:2/2;place-self:center;width:13px;height:13px;border-radius:50%;background:#2229;border:2px solid #fff}
+@media(any-pointer:coarse),(max-width:800px){body.walk #pad{display:grid}.walk #hint{display:none}.modes{bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(max-width:530px){#route{top:66px;left:16px}#route button,#here{font-size:13px;padding:0 11px;height:34px}#caption{top:max(118px,17vh)}#here{max-width:46vw}#hint{font-size:12px}}
+@media(max-height:560px){#pad{--sz:46px;bottom:16px}#route{top:62px}#route button,#here{height:32px}.modes{left:auto;right:14px;transform:none}.stack{bottom:78px;flex-direction:row}}
+#plan{display:none;position:fixed;bottom:var(--m);right:var(--m);width:204px;background:#fffc;box-shadow:0 5px 22px #0001;border-radius:15px;cursor:crosshair}.walk #plan{display:block}#art img{display:block;margin:auto;object-fit:fill;max-height:58vh}#art footer{display:flex;justify-content:center;gap:12px;margin-top:18px}#art footer button{float:none;padding:0 20px}#art h2{font-size:clamp(20px,3vw,28px);padding-right:50px}#route #artists{background:#fff}.walk #route{flex-wrap:wrap}
+@media(max-width:810px),(any-pointer:coarse){#plan{width:clamp(116px,36vw,168px);bottom:calc(104px + env(safe-area-inset-bottom));right:16px}}
+@media(max-width:360px){#pad{--sz:46px}#plan{right:8px;width:110px}}
+@media(max-height:560px){#plan{width:125px;bottom:84px}.walk #route{top:56px}}
+#directory{width:min(94%,465px);max-height:92dvh;padding:26px}
+#directory h2{margin-bottom:18px}
+#directory p{font-size:13px;margin:16px 0 0;color:#696862}
+#entries>div{display:flex;align-items:center;border-top:1px solid #dededb}
+#entries>div.current{background:#f2f1ed}
+#entries button{height:66px;gap:11px;font-size:20px;letter-spacing:-.03em;border:0;background:transparent}
+#entries button:hover{background:#f6f5f1}
+#entries img{object-fit:contain;width:46px;height:46px}
+#entries .works{flex:0 0 75px;font:12px Arial;letter-spacing:0;justify-content:center;height:34px;border-radius:19px;background:#f0f0ec}
+#entries .works:hover{background:#202020;color:white}
+#artistName{font-weight:600;font-size:14px;letter-spacing:.025em}
+#art{width:min(92%,850px);padding:26px 30px;max-height:94dvh}
+#art h2{margin:4px 0 16px;line-height:1.13;letter-spacing:-.025em}
+#art #photo{width:auto;height:auto;max-width:100%;max-height:54dvh;object-fit:contain;display:block;margin:auto;cursor:zoom-in}
+#zoomFrame{max-height:54dvh;overflow:auto;overscroll-behavior:contain;background:transparent}
+#art #zoomFrame.zoomed #photo{max-height:none;max-width:none;cursor:zoom-out}
+#facts{display:flex;gap:12px;justify-content:space-between;align-items:start;margin-top:15px}
+#medium,#status,#origin,#dimensions{font-size:14px;line-height:1.42;display:block}
+#dimensions{font-weight:600}
+#status{font-size:12px;color:#686862;margin-top:3px}
+#origin{color:#292921;text-underline-offset:4px;white-space:nowrap}
+#art footer{align-items:center;margin-top:16px}
+#counter{min-width:48px;font-size:13px;text-align:center}
+#art footer button{height:40px}
+@media(max-width:530px){
+ #directory,#art{padding:19px 16px}
+ #entries button{gap:7px;font-size:clamp(15px,4.5vw,19px);height:61px;padding:3px}
+ #entries .works{flex:0 0 61px;font-size:11px}
+ #entries img{width:38px;height:41px}
+ #entries span{font-size:12px}
+ #art #photo,#zoomFrame{max-height:47dvh}
+ #medium,#origin,#dimensions{font-size:13px}
+ #art footer{gap:6px}
+ #art footer button{padding:0 14px}
+}
+[hidden]{display:none!important}#turn{position:relative}#spin{width:100%!important;height:min(48dvh,460px)!important;background:radial-gradient(ellipse,#fff,#e7e5e0);border-radius:5px}#flip{display:block;margin:0 auto 8px;background:white;height:32px;padding:0 13px;box-shadow:0 2px 12px #0001;font-size:12px}
+@media(max-width:530px){#here{font-size:11px;max-width:50vw;padding:0 8px}#route{gap:4px}#spin{height:41dvh!important}}
+#note{display:none;position:fixed;top:calc(var(--m) + 106px);left:var(--m);width:min(308px,100vw - 36px);background:#fffffff5;border-radius:15px;box-shadow:0 4px 18px #0001;overflow:hidden}
+.walk #note{display:block}
+#readNote{display:block;text-align:left;width:100%;height:auto;padding:0 16px;border-radius:0;background:transparent}
+.tag{display:flex;align-items:center;height:44px;font-weight:600;font-size:13px;gap:9px}
+.tag:before{content:"";background:#ed4125;width:7px;height:7px;border-radius:50%}
+#foldNote{position:absolute;top:0;right:0;font-size:20px;background:transparent}
+#readNote:hover .tag,#foldNote:hover{color:#ad341d}
+#summary{display:grid;gap:6px;font-size:14px;line-height:1.45;padding:0 0 15px;word-break:keep-all}
+#noteEn{color:#565651}
+#note.folded{width:246px}
+#note.folded #summary{display:none}
+#profile{width:min(92vw,610px);max-height:88dvh;padding:clamp(20px,4vw,40px);user-select:text;overscroll-behavior:contain}
+#profile small{padding:10px 0 24px;font-size:11px}
+#profile h2{font-size:clamp(29px,5vw,42px);margin-bottom:6px}
+#profileName{font-size:17px}
+#profile p{color:#363633;line-height:1.7;word-break:keep-all;margin:20px 0}
+#profile #bioEn{border-top:1px solid #ddd;padding-top:18px;word-break:normal}
+#profile a{color:#555;font-size:13px;text-underline-offset:4px}
+@media(max-width:530px){.walk #route{right:12px;flex-wrap:nowrap}.walk #here{min-width:0;flex:1 1 auto;max-width:fit-content;line-height:1.15}#note{top:108px;left:16px}#summary{font-size:13px;gap:3px}#profile p{font-size:15px}}
+@media(max-height:600px){#note{top:96px;width:246px}#note #summary,#foldNote{display:none}}
+</style><body class="loading"><div id="loading">Preparing gallery…</div>
+<header><svg viewBox="0 0 40 44"><path d="M2 11 20 2 38 11 38 32 20 42 2 32Z M2 11 20 21 38 11 M20 21V42 M11 16V27L20 32 M29 16V27L20 32 M11 6.5 29 16"/></svg>Artspace Byron</header>
+<nav><button id="sound" aria-label="Ambient sound"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg></button><button id="help" aria-label="Controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14M12 17h.01"/></svg></button><button id="full" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></nav>
+<div id="caption"><small>Art Space Byron · 2,970 m²</small><h1>The <i>Collection</i></h1></div>
+<div id="hint">Drag to rotate · Select a spot to enter</div>
+<div class="modes"><button id="over" class="active"><svg viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12 M2 17 12 22 22 17"/></svg>Overview</button><button id="walk"><svg id="person" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-1 4 5 3 1M12 8l-2 7 4 2 2 5M10 15l-2 5-4 2"/></svg>Walk</button></div>
+<div class="stack"><button id="orbitToggle" aria-label="Pause rotation"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button id="plus" aria-label="Zoom in"><svg><path d="M3 10H17M10 3V17"/></svg></button><button id="minus" aria-label="Zoom out"><svg><path d="M3 10H17"/></svg></button><button id="reset" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7"/></svg></button></div>
+<button id="marker" aria-label="Enter gallery"></button><div id="pad" aria-label="Movement controls"></div>
+<canvas id="plan" width="448" height="320" title="Select a destination to walk there" aria-label="Interactive gallery floor plan"></canvas><div id="route"><button id="lobby">Lobby</button><button id="artists"><svg viewBox="0 0 20 20"><path d="M2 4h2m4 0h10M2 10h2m4 0h10M2 16h2m4 0h10"/></svg>Artists</button><span id="here"></span></div>
+<aside id="note" hidden>
+<button id="readNote" aria-haspopup="dialog"><span class="tag">작가 소개 &nbsp; / &nbsp; About the artist ↗</span><span id="summary" aria-live="polite"><span id="noteKo" lang="ko"></span><span id="noteEn"></span></span></button>
+<button id="foldNote" aria-label="소개 접기 또는 펼치기 · Toggle summary" aria-expanded="true" aria-controls="summary">−</button>
+</aside>
+<dialog id="profile" aria-labelledby="profileTitle">
+<button aria-label="닫기 · Close">✕</button>
+<small>Artspace Byron &nbsp; / <span id="profileRoom"></span></small>
+<h2 id="profileTitle"></h2><strong lang="ko" id="profileName"></strong>
+<p id="bioKo" lang="ko"></p><p id="bioEn"></p>
+<a id="profileLink" target="_blank" rel="noopener noreferrer">공식 프로필 · Artist profile ↗</a>
+</dialog>
+<dialog id="directory"><button aria-label="Close">✕</button><h2>Artists</h2><div id="entries"></div><p>Select an artist to visit, or a count to browse. 04 is the Oval Room and 05 is the Rotunda. C marks the Sculpture Court and B the Black Box.</p></dialog>
+<dialog id="guide"><button aria-label="Close">✕</button><h2>Gallery guide</h2><b>Lobby</b><p>All five galleries are connected. Walk through the openings or choose an artist to jump to their room. The Rotunda links the Grand Hall to the Sculpture Court. Visit the Black Box for Geum Sahong’s Ilwolobongdo. Lobby returns you to the entrance.</p><b>Overview</b><p>The gallery rotates slowly. Use the pause button to hold a view. Drag horizontally to orbit or vertically for a bird’s-eye view. Scroll or pinch to zoom. Tap the floor to enter.</p><b>Walk</b><p>Drag to look around. Move with WASD, arrow keys or the on-screen direction pad. Tap the floor or the small map to walk to a spot. The red marker shows your position and direction.</p><p>Select About the artist in each room to read notes in Korean and English. Select a work to view its details. Tap the image to zoom. Sizes follow the gallery catalogue. Estimated sizes are marked ≈. Choose Overview to return.</p></dialog>
+<dialog id="art" aria-labelledby="pieceTitle"><button aria-label="Close">✕</button><div id="artistName"></div><h2 id="pieceTitle"></h2>
+<div id="turn"><canvas id="spin" hidden aria-label="Drag to rotate sculpture"></canvas><button id="flip" hidden>View photograph</button><div id="zoomFrame"><img id="photo" alt="" title="Click to zoom"></div></div>
+<div id="facts"><div><span id="medium"></span><span id="dimensions"></span><span id="status"></span></div><a id="origin" target="_blank" rel="noopener">Catalogue ↗</a></div>
+<footer><button id="prevArt">Previous</button><span id="counter"></span><button id="nextArt">Next</button></footer></dialog>
+<script defer src="collection.js"></script><script defer src="three.min.js"></script><script defer src="rooms.js"></script><script defer src="notes.js"></script><script defer src="gallery.js"></script></html>

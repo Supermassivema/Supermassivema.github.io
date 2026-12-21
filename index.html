@@ -701,6 +701,9 @@ image: "/assets/images/Gallery Background photo/space (3).jpg"
     .main-artist-grid { grid-template-columns: 1fr; }
     .main-artwork-grid { grid-template-columns: repeat(2, 1fr); }
   }
+  /* ── Virtual Gallery (3D) ── */
+  .virtual-gallery { width: 100%; height: 100vh; height: 100dvh; overflow: hidden; margin: 0; padding: 0; }
+  .virtual-gallery iframe { display: block; width: 100%; height: 100%; border: none; }
 </style>
 
 <div class="main-page">
@@ -729,6 +732,17 @@ image: "/assets/images/Gallery Background photo/space (3).jpg"
     </div>
 
     <a href="#home-artists" class="home-hero-scroll">Scroll ↓</a>
+  </section>
+
+  <!-- 2. VIRTUAL GALLERY (3D) -->
+  <section class="virtual-gallery">
+    <iframe
+      src="{{ '/virtual-gallery/index.html' | relative_url }}"
+      title="Artspace Byron Virtual Gallery"
+      loading="lazy"
+      allow="fullscreen"
+      allowfullscreen>
+    </iframe>
   </section>
 
   <!-- 3. ARTISTS GRID -->
